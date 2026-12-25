@@ -689,7 +689,11 @@
             .flow-container { right: 1px; gap: 1px; }
             .flow-row { gap: 1px; }
         }
-    </style>
+        #authForgot {float:right;color:#796348;font-size:13px;line-height:1.5;text-decoration:none}
+    #authForgot:hover, #authForgot:focus-visible {color:#56432c;text-decoration:underline}
+    #authForgot:focus-visible {outline:2px solid #b8a080;outline-offset:2px}
+    #authForgot[hidden] {display:none}
+</style>
 </head>
 <body>
 <div class="container">
@@ -854,6 +858,7 @@
                 <input type="email" id="authEmail" placeholder="请输入邮箱" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; font-size:14px;">
             </div>
             <div style="margin-bottom:12px;">
+                <a id="authForgot" href="./reset-password.html" hidden>忘记密码</a>
                 <label style="font-size:13px; color:#555;">密码</label>
                 <input type="password" id="authPassword" placeholder="请输入密码" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; font-size:14px;">
             </div>
@@ -869,5 +874,16 @@
         <div id="authError" style="color:#c62828; font-size:13px; margin-top:10px; text-align:center;"></div>
     </div>
 </div>
+<script>
+(() => {
+    const title = document.getElementById('authModalTitle');
+    const forgot = document.getElementById('authForgot');
+    function syncForgotLink() {
+        forgot.hidden = !title.textContent.includes('登录');
+    }
+    new MutationObserver(syncForgotLink).observe(title, {childList:true, characterData:true, subtree:true});
+    syncForgotLink();
+})();
+</script>
 </body>
 </html>
